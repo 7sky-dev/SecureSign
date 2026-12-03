@@ -1,6 +1,6 @@
 # SecureSign
 
-SecureSign is a command-line tool for creating and verifying digital signatures of files. It was created as a project for a Cryptography course.
+SecureSign is a command-line tool and desktop app for creating and verifying digital signatures of files. It was created as a project for a Cryptography course.
 
 It supports two signature schemes, both built on the Python [`cryptography`](https://cryptography.io/) library:
 
@@ -47,6 +47,22 @@ Then install the dependencies:
 pip install -r requirements.txt
 ```
 
+## Desktop app
+
+Start the app from the project root:
+
+```bash
+python -m securesign.gui
+```
+
+On Debian and Ubuntu, Qt also needs a system library. Without it the app stops with `Could not load the Qt platform plugin "xcb"`:
+
+```bash
+sudo apt install libxcb-cursor0
+```
+
+The app has three tabs: **Klucze** (generate a key pair), **Podpis** (sign a file) and **Weryfikacja** (verify a signature). Click a card to pick a file, or drop a file onto it. Key cards show the algorithm and a short SHA-256 fingerprint of the public key, so you can check that you picked the right key. Each step fills in the next one, and the app asks before overwriting existing keys or signatures. `Ctrl+Enter` runs the current step and `Ctrl+1`–`Ctrl+3` switch tabs.
+
 ## Usage
 
 Run all commands from the project root.
@@ -84,6 +100,7 @@ python -m securesign.cli verify --pubkey mykey.pub.pem --file document.pdf --sig
 | File | Purpose |
 |------|---------|
 | `securesign/cli.py` | Command-line interface |
+| `securesign/gui.py` | Desktop app (PySide6) |
 | `securesign/rsa_sign.py` | RSA-3072 key generation, signing and verification |
 | `securesign/ecdsa_sign.py` | ECDSA P-256 key generation, signing and verification |
 | `securesign/keys.py` | Saving and loading PEM keys, detecting the key algorithm |
