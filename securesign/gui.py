@@ -1,3 +1,4 @@
+import ctypes
 import hashlib
 import math
 import os
@@ -652,6 +653,8 @@ def apply_theme(app: QApplication) -> None:
 
 
 def main() -> int:
+    if sys.platform == "win32":
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("SecureSign")
     app = QApplication(sys.argv)
     apply_theme(app)
     window = MainWindow()
